@@ -1,0 +1,33 @@
+CACHE MANIFEST
+# Garcello Expert-only · nhạc JS thuần · iOS 10 / iPhone 5
+# v5 2026-12-22
+
+CACHE:
+index.html
+style.css
+game.js
+chart-data.js
+note-atlas-data.js
+char-atlas-data.js
+audio-headache.js
+audio-nerves.js
+audio-release.js
+audio-fading.js
+assets/characters/bf/bf.png
+assets/characters/garcello/dead.png
+assets/characters/garcello/dead.xml
+assets/characters/garcello/normal.png
+assets/characters/garcello/normal.xml
+assets/characters/garcello/weak.png
+assets/characters/garcello/weak.xml
+assets/icons/iconGrid.png
+assets/img/fading.png
+assets/img/garStage.png
+assets/img/menuBG.png
+assets/notes/NOTE_assets.png
+assets/notes/NOTE_assets.xml
+
+NETWORK:
+*
+
+FALLBACK:
