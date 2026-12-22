@@ -1,9 +1,0 @@
-.DS_Store
-Thumbs.db
-*.log
-.idea/
-.vscode/
-node_modules/
-.cache/
-dist/
-*.zip
