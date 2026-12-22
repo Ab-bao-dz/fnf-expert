@@ -1,0 +1,579 @@
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:#0a0a12;color:#eee;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.screen{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.hidden{display:none!important}
+
+/* ===== MENU ===== */
+#menu{
+  background:#1a1025 center/cover no-repeat;
+  background-size:cover;
+  background-position:center;
+  text-align:center;
+  padding:12px 16px;
+  position:relative;
+  justify-content:center;
+  overflow:hidden;
+}
+#menu::before{
+  content:'';
+  position:absolute;
+  top:0;right:0;bottom:0;left:0; /* inset:0 not supported on iOS 10 */
+  background:linear-gradient(160deg,rgba(26,16,37,.55),rgba(13,13,24,.65) 50%,rgba(26,10,10,.60));
+  pointer-events:none;z-index:0;
+}
+#menu > *{position:relative;z-index:1}
+
+/* Title: strong outline so it pops on yellow menuBG */
+/* clamp() not on iOS 10 — fixed sizes + media queries */
+#menu h1{
+  font-size:2.2rem;
+  letter-spacing:.12em;
+  color:#c0ff8a;
+  margin:0 0 2px;
+  text-shadow:
+    0 0 2px #000,
+    1px 0 0 #000,-1px 0 0 #000,0 1px 0 #000,0 -1px 0 #000,
+    1px 1px 0 #000,-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000,
+    0 0 14px #6bff4a, 0 2px 6px rgba(0,0,0,.85);
+}
+@media screen and (min-width: 480px) {
+  #menu h1{ font-size:2.8rem; }
+}
+@media screen and (min-width: 720px) {
+  #menu h1{ font-size:3.2rem; }
+}
+@media screen and (max-width: 360px) {
+  #menu h1{ font-size:1.6rem; }
+}
+.sub{
+  color:#f0f0f0;
+  margin:0 0 10px;
+  font-size:.9rem;
+  text-shadow:
+    0 0 2px #000,
+    1px 0 0 #000,-1px 0 0 #000,0 1px 0 #000,0 -1px 0 #000,
+    0 1px 4px rgba(0,0,0,.9);
+}
+
+/* Song buttons – one row on wide screens, wrap if needed */
+.songs{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  max-width:560px;
+  margin:0 0 8px;
+  flex-shrink:0;
+}
+/* gap polyfill for iOS 10 */
+.songs > *{ margin:3px; }
+.song{
+  background:#2a2a3a;
+  border:2px solid #4a4a6a;
+  color:#ddd;
+  padding:8px 14px;
+  font-size:.95rem;
+  border-radius:7px;
+  cursor:pointer;
+  min-width:96px;
+  transition:.15s;
+}
+.song:hover,.song.active{
+  background:#3a5a2a;
+  border-color:#8aff4a;
+  color:#c0ff8a;
+  transform:scale(1.03);
+}
+
+/* Difficulty row – own line */
+.row{
+  margin:0 0 8px;
+  flex-shrink:0;
+  font-size:.95rem;
+  text-shadow:0 1px 2px #000, 0 0 1px #000;
+}
+.row label{color:#f2f2f2}
+.row select{
+  margin-left:6px;
+  padding:5px 10px;
+  background:#1a1a2a;
+  color:#eee;
+  border:1px solid #555;
+  border-radius:6px;
+  font-size:.9rem;
+}
+
+/* Modes: Botplay / Practice / Giảm lag – own line */
+.modes{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  margin:0 0 8px;
+  flex-shrink:0;
+}
+.modes > *{ margin:4px; }
+.modes label{
+  display:flex;
+  align-items:center;
+  background:#202033;
+  border:1px solid #555;
+  padding:6px 10px;
+  border-radius:7px;
+  color:#eee;
+  font-size:.85rem;
+}
+.modes label > *{ margin-right:5px; }
+.modes label > *:last-child{ margin-right:0; }
+.modes input{width:16px;height:16px; /* accent-color not on iOS 10 */ }
+.modes span{color:#9b9bb0;font-size:.75rem}
+
+.lag-btn{
+  background:#202033;
+  border:1px solid #555;
+  color:#eee;
+  padding:6px 10px;
+  border-radius:7px;
+  font-size:.85rem;
+  cursor:pointer;
+}
+.lag-btn:hover,.lag-btn.open{
+  background:#2a3a2a;
+  border-color:#6a9a4a;
+  color:#c0ff8a;
+}
+.lag-panel{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  max-width:420px;
+  margin:0 auto 8px;
+  padding:8px 10px;
+  background:#161622;
+  border:1px solid #3a3a55;
+  border-radius:8px;
+  flex-shrink:0;
+}
+.lag-panel > *{ margin:3px; }
+.lag-panel.hidden{display:none!important}
+.lag-panel label{
+  display:flex;
+  align-items:center;
+  background:#202033;
+  border:1px solid #555;
+  padding:5px 9px;
+  border-radius:6px;
+  color:#eee;
+  font-size:.8rem;
+  cursor:pointer;
+}
+.lag-panel label > *{ margin-right:5px; }
+.lag-panel label > *:last-child{ margin-right:0; }
+.lag-panel input{width:15px;height:15px;}
+
+/* PLAY – own line */
+.play{
+  background:linear-gradient(180deg,#6bff4a,#2a8a20);
+  border:none;
+  color:#0a1a0a;
+  font-weight:700;
+  font-size:1.15rem;
+  padding:10px 36px;
+  border-radius:9px;
+  cursor:pointer;
+  letter-spacing:.08em;
+  box-shadow:0 3px 14px rgba(80,255,60,.4);
+  margin:0 0 6px;
+  flex-shrink:0;
+}
+.play:hover{transform:scale(1.04)}
+.play:disabled{opacity:.65;transform:none}
+
+/* Hints – readable on yellow BG */
+.hint{
+  margin:2px 0 0;
+  color:#f5f5f5;
+  font-size:.8rem;
+  flex-shrink:0;
+  text-shadow:
+    0 0 2px #000,
+    1px 0 0 #000,-1px 0 0 #000,0 1px 0 #000,0 -1px 0 #000,
+    0 1px 3px rgba(0,0,0,.9);
+}
+#loadHint{opacity:.85;font-size:.75rem}
+
+/* ===== GAME HUD ===== */
+#game{position:relative;background:#000}
+#c{display:block;width:100%;height:100%;touch-action:none}
+#hud{position:absolute;top:10px;left:12px;right:12px;display:none;pointer-events:none}
+
+/* Status (BOTPLAY · NO BG…) – bottom-left, clear of HP bar */
+#modeflag{
+  position:absolute;
+  left:8px;
+  bottom:6px;
+  top:auto;
+  z-index:10;
+  color:#c0ff8a;
+  font-weight:800;
+  font-size:.75rem;
+  line-height:1.2;
+  max-width:55%;
+  text-shadow:0 1px 3px #000, 0 0 2px #000;
+  pointer-events:none;
+}
+
+/* HP bar kiểu FNF — căn giữa màn */
+/* min() không hỗ trợ trên iOS 10 → width + max-width */
+#hp{
+  position:absolute;top:10%;left:50%;
+  -webkit-transform:translateX(-50%);
+  transform:translateX(-50%);
+  width:92%;
+  max-width:560px;
+  height:28px;
+  background:#31b32b; /* phía đối thủ */
+  border:4px solid #000;
+  box-shadow:0 0 0 2px #fff, 0 4px 12px rgba(0,0,0,.75);
+  border-radius:4px;
+  overflow:visible;
+  z-index:10;
+}
+#hpfill{
+  position:absolute;top:0;right:0;bottom:0;width:50%;
+  background:#00aaff; /* phía BF */
+  border-radius:0 2px 2px 0;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);
+}
+.hp-icon{
+  position:absolute;
+  width:90px;
+  height:90px;
+  top:50%;
+  margin-top:-45px;
+  background-repeat:no-repeat;
+  background-position:0 0;
+  z-index:12;
+  pointer-events:none;
+  -webkit-transform-origin:50% 50%;
+  transform-origin:50% 50%;
+}
+/* Cùng hàng — JS đặt left (chồng nhẹ như FNF gốc) */
+#iconGar,
+#iconBf{
+  left:50%;
+  top:50%;
+  margin-top:-45px;
+}
+
+/* Score | Misses | Health — dưới thanh máu */
+.hud-stats{
+  position:absolute;
+  top:18%;
+  left:0;
+  right:0;
+  text-align:center;
+  color:#fff;
+  font-size:1rem;
+  font-weight:700;
+  letter-spacing:.02em;
+  z-index:11;
+  pointer-events:none;
+  text-shadow:
+    0 0 2px #000,
+    1px 0 0 #000,-1px 0 0 #000,0 1px 0 #000,0 -1px 0 #000,
+    1px 1px 0 #000,-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000,
+    0 2px 6px rgba(0,0,0,.8);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+
+.ov{position:absolute;top:0;right:0;bottom:0;left:0;background:rgba(0,0,0,.78);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:20}
+.ov > *{ margin:6px 0; }
+.ov h2{font-size:2.2rem;color:#c0ff8a;text-shadow:0 0 12px #4a8a2a, 0 1px 0 #000}
+.ov button{background:#2a3a2a;border:2px solid #6a9a4a;color:#c0ff8a;padding:10px 26px;font-size:1rem;border-radius:8px;cursor:pointer;min-width:140px}
+.ov button:hover{background:#3a5a3a}
+#cd{font-size:5rem;font-weight:800;color:#fff;text-shadow:0 0 28px #6bff4a}
+
+@keyframes hp-bounce {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+@keyframes hp-bounce-bf {
+  0%, 100% { transform: scaleX(-1) scale(1); }
+  50% { transform: scaleX(-1) scale(1.08); }
+}
+.hp-icon.bounce { animation: hp-bounce 0.4s ease-in-out infinite; }
+.hp-icon.bf.bounce { animation: hp-bounce-bf 0.4s ease-in-out infinite; }
+
+/* =========================================================
+   iPhone 5 landscape (568×320) & short height screens
+   ========================================================= */
+@media screen and (max-height: 360px) {
+  #menu{
+    padding:4px 8px;
+    justify-content:flex-start;
+    padding-top:6px;
+  }
+  #menu h1{
+    font-size:1.25rem;
+    letter-spacing:.1em;
+    margin:0 0 1px;
+    line-height:1.15;
+  }
+  .sub{
+    font-size:.7rem;
+    margin:0 0 4px;
+    line-height:1.2;
+  }
+  .songs{
+    gap:4px;
+    margin:0 0 4px;
+    max-width:100%;
+  }
+  .song{
+    padding:4px 10px;
+    font-size:.78rem;
+    min-width:72px;
+    border-width:1px;
+    border-radius:5px;
+  }
+  .row{
+    margin:0 0 4px;
+    font-size:.78rem;
+  }
+  .row select{
+    padding:2px 6px;
+    font-size:.75rem;
+  }
+  .modes{
+    gap:4px;
+    margin:0 0 4px;
+  }
+  .modes label{
+    padding:3px 7px;
+    font-size:.72rem;
+    gap:4px;
+    border-radius:5px;
+  }
+  .modes input{width:13px;height:13px}
+  .modes span{font-size:.65rem}
+  .lag-btn{
+    padding:3px 8px;
+    font-size:.72rem;
+  }
+  .lag-panel{
+    margin:0 auto 4px;
+    padding:4px 6px;
+    gap:4px;
+  }
+  .lag-panel label{
+    padding:3px 6px;
+    font-size:.7rem;
+  }
+  .play{
+    font-size:.95rem;
+    padding:5px 22px;
+    margin:0 0 2px;
+    border-radius:6px;
+  }
+  .hint{
+    font-size:.65rem;
+    margin:1px 0 0;
+    line-height:1.25;
+  }
+  #loadHint{font-size:.6rem}
+
+  /* Game: HP giữa màn */
+  #hp{
+    top:12%;
+    height:24px;
+    width:92%;
+    max-width:440px;
+    border-width:3px;
+  }
+  .hp-icon{
+    width:80px;height:80px;
+    margin-top:-40px;
+  }
+  .hud-stats{
+    top:20%;
+    font-size:.85rem;
+  }
+  #modeflag{
+    left:6px;
+    bottom:4px;
+    font-size:.65rem;
+    max-width:60%;
+  }
+  .ov h2{font-size:1.6rem}
+  .ov button{padding:7px 18px;font-size:.9rem;min-width:110px}
+  #cd{font-size:3.5rem}
+}
+
+/* Ultra-short (iPhone 5 landscape exact / similar) */
+@media screen and (max-height: 320px) {
+  #menu{padding:2px 6px;padding-top:4px}
+  #menu h1{font-size:1.1rem;margin:0}
+  .sub{font-size:.65rem;margin:0 0 2px}
+  .songs{gap:3px;margin:0 0 2px}
+  .song{padding:3px 8px;font-size:.72rem;min-width:64px}
+  .row{margin:0 0 2px;font-size:.72rem}
+  .row select{padding:1px 4px;font-size:.7rem}
+  .modes{gap:3px;margin:0 0 2px}
+  .modes label{padding:2px 6px;font-size:.68rem}
+  .modes span{display:none} /* hide secondary text on tiny height */
+  .lag-btn{padding:2px 6px;font-size:.68rem}
+  .lag-panel{margin:0 auto 2px;padding:3px 5px}
+  .lag-panel label{padding:2px 5px;font-size:.65rem}
+  .play{font-size:.88rem;padding:4px 18px;margin:0 0 1px}
+  .hint{font-size:.58rem;margin:0}
+  #loadHint{font-size:.55rem}
+  #hp{top:16%;height:22px;width:90%;max-width:360px}
+  .hp-icon{width:80px;height:80px;margin-top:-40px}
+  #modeflag{bottom:2px;font-size:.6rem}
+}
+
+/* ===== TEST MODE ===== */
+.test-btn{
+  margin-top:8px;
+  background:#2a2040;
+  border:2px solid #7a6cff;
+  color:#d4ccff;
+  padding:10px 22px;
+  font-size:.95rem;
+  border-radius:8px;
+  cursor:pointer;
+  letter-spacing:.04em;
+}
+.test-btn:hover{background:#3a3080;border-color:#a99cff;color:#fff}
+
+#testMode{
+  background:#12101c;
+  padding:10px 12px;
+  justify-content:flex-start;
+  overflow-y:auto;
+  -webkit-overflow-scrolling:touch;
+}
+.test-panel{
+  width:100%;
+  max-width:520px;
+  margin:0 auto;
+  text-align:center;
+}
+#testMode h2{
+  color:#c0ff8a;
+  letter-spacing:.1em;
+  margin:6px 0 2px;
+  font-size:1.25rem;
+  text-shadow:0 0 10px #6bff4a;
+}
+.test-sub{color:#aaa;font-size:.8rem;margin:0 0 10px}
+.test-section{margin:0 0 12px}
+.test-label{
+  display:block;
+  color:#9b9bb0;
+  font-size:.75rem;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  margin-bottom:6px;
+}
+.test-levels{
+  display:flex;flex-wrap:wrap;justify-content:center;
+}
+.test-levels > *{ margin:3px; }
+.test-lv{
+  background:#222236;border:2px solid #444;color:#ddd;
+  padding:8px 10px;border-radius:8px;cursor:pointer;
+  min-width:100px;font-size:.85rem;line-height:1.25;
+}
+.test-lv small{color:#888;font-size:.7rem}
+.test-lv.active,.test-lv:hover{
+  background:#3a2a5a;border-color:#8a7cff;color:#e8e0ff;
+}
+.test-apply{
+  margin-top:8px;
+  background:#2a5a2a;border:2px solid #8aff4a;color:#c0ff8a;
+  padding:8px 18px;border-radius:8px;cursor:pointer;font-size:.9rem;
+}
+.test-apply:hover{background:#3a7a3a}
+.test-who{display:flex;justify-content:center}
+.test-who > *{ margin:0 4px; }
+.test-who-btn{
+  background:#202033;border:2px solid #555;color:#ccc;
+  padding:8px 16px;border-radius:8px;cursor:pointer;min-width:110px;
+}
+.test-who-btn.active{background:#3a5a2a;border-color:#8aff4a;color:#c0ff8a}
+.test-dirs{display:flex;justify-content:center;flex-wrap:wrap}
+.test-dirs > *{ margin:3px; }
+.test-dir{
+  width:52px;height:52px;
+  background:#1e1e30;border:2px solid #555;color:#eee;
+  border-radius:10px;font-size:1.2rem;cursor:pointer;
+}
+.test-dir:active,.test-dir.active{background:#4a3a6a;border-color:#b0a0ff}
+.test-special{margin-top:8px;display:flex;justify-content:center;flex-wrap:wrap}
+.test-special > *{ margin:4px; }
+.test-sp{
+  background:#402028;border:2px solid #c06080;color:#ffc0d0;
+  padding:8px 14px;border-radius:8px;cursor:pointer;font-size:.85rem;
+}
+.test-sp.hidden{display:none!important}
+.test-hint{color:#888;font-size:.78rem;margin:8px 0}
+.test-back{
+  background:#202033;border:1px solid #555;color:#ccc;
+  padding:8px 16px;border-radius:8px;cursor:pointer;margin-bottom:12px;
+}
+
+/* When test mode uses the game canvas */
+body.test-active #game #hud,
+body.test-active #game #hp,
+body.test-active #game #modeflag,
+body.test-active #game #cd,
+body.test-active #game #pause,
+body.test-active #game #resu{display:none!important}
+body.test-active #game{z-index:1}
+body.test-active #testMode{
+  position:fixed;left:0;right:0;bottom:0;
+  height:auto;max-height:48%;
+  background:rgba(10,8,18,.92);
+  z-index:5;
+  justify-content:flex-start;
+  border-top:1px solid #333;
+}
+
+/* ===== DEV UNLOCK MODAL ===== */
+.dev-modal{
+  position:fixed;top:0;right:0;bottom:0;left:0;z-index:100;
+  background:rgba(0,0,0,.72);
+  display:flex;align-items:center;justify-content:center;
+  padding:16px;
+}
+.dev-modal.hidden{display:none!important}
+.dev-modal-box{
+  background:#1a1528;
+  border:2px solid #7a6cff;
+  border-radius:12px;
+  padding:18px 20px;
+  width:100%;max-width:320px;
+  text-align:center;
+  box-shadow:0 8px 32px rgba(0,0,0,.5);
+}
+.dev-modal-box h3{color:#c0ff8a;margin:0 0 6px;letter-spacing:.06em}
+.dev-modal-box p{color:#aaa;font-size:.85rem;margin:0 0 10px}
+#devPass{
+  width:100%;
+  padding:10px 12px;
+  border-radius:8px;
+  border:1px solid #555;
+  background:#0e0c16;
+  color:#eee;
+  font-size:1rem;
+  margin-bottom:8px;
+}
+.dev-err{color:#ff6b8a!important;font-size:.8rem!important;margin:0 0 8px!important}
+.dev-modal-actions{display:flex;justify-content:center}
+.dev-modal-actions > *{ margin:0 4px; }
+.dev-modal-actions button{
+  padding:8px 18px;border-radius:8px;cursor:pointer;font-size:.9rem;
+  border:1px solid #555;background:#2a2a3a;color:#eee;
+}
+#devPassOk{background:#2a5a2a;border-color:#8aff4a;color:#c0ff8a}
+#menuTitle{cursor:default;-webkit-tap-highlight-color:transparent}

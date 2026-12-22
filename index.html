@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Garcello">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#0a0812">
+  <title>Garcello – Smoke 'Em Out Struggle</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    #iconGar { clip-path: inset(0 0 0 4px); }
+  </style>
+</head>
+<body>
+  <div id="menu" class="screen">
+    <h1 id="menuTitle">GARCELLO</h1>
+    <p class="sub">Smoke 'Em Out Struggle · iPhone 5</p>
+
+    <div class="songs">
+      <button class="song active" data-s="headache">Headache</button>
+      <button class="song" data-s="nerves">Nerves</button>
+      <button class="song" data-s="release">Release</button>
+      <button class="song" data-s="fading">Fading</button>
+    </div>
+
+    <div class="row">
+      <label>Difficulty</label>
+      <select id="diff">
+        <option value="-expert" selected>Expert</option>
+      </select>
+    </div>
+
+    <div class="modes">
+      <label><input type="checkbox" id="botplay"> Botplay <span>100% SICK!</span></label>
+      <label><input type="checkbox" id="practice"> Practice <span>No game over</span></label>
+    </div>
+
+    <button id="play" class="play">PLAY</button>
+    <p class="hint">A S W D hoặc ← ↓ ↑ → &nbsp;|&nbsp; P / Esc = Pause</p>
+    <p class="hint" id="loadHint">Đang tải giao diện…</p>
+  </div>
+
+  <div id="game" class="screen hidden">
+    <canvas id="c"></canvas>
+    <div id="hud" class="hidden"></div>
+    <div id="modeflag"></div>
+    <div id="hp">
+      <div id="hpfill"></div>
+      <div id="iconGar" class="hp-icon"></div>
+      <div id="iconBf" class="hp-icon bf"></div>
+    </div>
+    <div id="cd" class="ov hidden">3</div>
+    <div id="pause" class="ov hidden">
+      <h2>PAUSED</h2>
+      <button id="res">Resume</button>
+      <button id="rst">Restart</button>
+      <button id="men">Menu</button>
+    </div>
+    <div id="resu" class="ov hidden">
+      <h2 id="rtitle">CLEAR</h2>
+      <p id="rscore"></p>
+      <p id="racc"></p>
+      <button id="again">Again</button>
+      <button id="back">Menu</button>
+    </div>
+  </div>
+
+  <script src="chart-data.js"></script>
+  <script src="note-atlas-data.js"></script>
+  <script src="char-atlas-data.js"></script>
+  <script src="assets-data.js"></script>  
+  <script src="game.js"></script>
+
+</body>
+</html>

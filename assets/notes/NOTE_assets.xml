@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="NOTE_assets.png">
+	<!-- Created with Adobe Animate version 20.0.0.17400 -->
+	<!-- http://www.adobe.com/products/animate.html -->
+	<SubTexture name="arrowDOWN0000" x="0" y="118" width="78" height="76"/>
+	<SubTexture name="arrowLEFT0000" x="155" y="118" width="76" height="78"/>
+	<SubTexture name="arrowRIGHT0000" x="78" y="118" width="76" height="78"/>
+	<SubTexture name="arrowUP0000" x="392" y="116" width="78" height="76"/>
+	<SubTexture name="blue0000" x="925" y="77" width="78" height="77"/>
+	<SubTexture name="blue hold end0000" x="585" y="224" width="25" height="32"/>
+	<SubTexture name="blue hold piece0000" x="685" y="224" width="25" height="22"/>
+	<SubTexture name="down confirm0000" x="0" y="0" width="119" height="118"/>
+	<SubTexture name="down confirm0001" x="119" y="0" width="119" height="118"/>
+	<SubTexture name="down confirm0002" x="588" y="115" width="110" height="104" frameX="-3" frameY="-6" frameWidth="119" frameHeight="118"/>
+	<SubTexture name="down confirm0003" x="588" y="115" width="110" height="104" frameX="-3" frameY="-6" frameWidth="119" frameHeight="118"/>
+	<SubTexture name="down press0000" x="74" y="196" width="71" height="70" frameX="-2" frameY="-1" frameWidth="74" frameHeight="73"/>
+	<SubTexture name="down press0001" x="74" y="196" width="71" height="70" frameX="-2" frameY="-1" frameWidth="74" frameHeight="73"/>
+	<SubTexture name="down press0002" x="0" y="194" width="74" height="73"/>
+	<SubTexture name="down press0003" x="0" y="194" width="74" height="73"/>
+	<SubTexture name="green0000" x="925" y="0" width="78" height="77"/>
+	<SubTexture name="green hold end0000" x="560" y="221" width="25" height="32"/>
+	<SubTexture name="green hold piece0000" x="660" y="224" width="25" height="22"/>
+	<SubTexture name="left confirm0000" x="474" y="0" width="114" height="116"/>
+	<SubTexture name="left confirm0001" x="701" y="114" width="109" height="110" frameX="-2" frameY="-2" frameWidth="114" frameHeight="116"/>
+	<SubTexture name="left confirm0002" x="701" y="0" width="112" height="110" frameX="-1" frameY="0" frameWidth="114" frameHeight="116"/>
+	<SubTexture name="left confirm0003" x="701" y="0" width="112" height="110" frameX="-1" frameY="0" frameWidth="114" frameHeight="116"/>
+	<SubTexture name="left press0000" x="146" y="196" width="70" height="71" frameX="-2" frameY="-2" frameWidth="73" frameHeight="74"/>
+	<SubTexture name="left press0001" x="146" y="196" width="70" height="71" frameX="-2" frameY="-2" frameWidth="73" frameHeight="74"/>
+	<SubTexture name="left press0002" x="232" y="194" width="73" height="74"/>
+	<SubTexture name="left press0003" x="232" y="194" width="73" height="74"/>
+	<SubTexture name="pruple end hold0000" x="610" y="224" width="25" height="32"/>
+	<SubTexture name="purple0000" x="315" y="116" width="77" height="78"/>
+	<SubTexture name="purple hold piece0000" x="710" y="224" width="25" height="22"/>
+	<SubTexture name="red0000" x="238" y="116" width="77" height="78"/>
+	<SubTexture name="red hold end0000" x="535" y="221" width="25" height="32"/>
+	<SubTexture name="red hold piece0000" x="635" y="224" width="25" height="22"/>
+	<SubTexture name="right confirm0000" x="814" y="0" width="112" height="113" frameX="0" frameY="-2" frameWidth="113" frameHeight="115"/>
+	<SubTexture name="right confirm0001" x="814" y="113" width="112" height="113" frameX="0" frameY="-2" frameWidth="113" frameHeight="115"/>
+	<SubTexture name="right confirm0002" x="588" y="0" width="113" height="115"/>
+	<SubTexture name="right confirm0003" x="588" y="0" width="113" height="115"/>
+	<SubTexture name="right press0000" x="466" y="221" width="69" height="70" frameX="-2" frameY="-4" frameWidth="74" frameHeight="76"/>
+	<SubTexture name="right press0001" x="466" y="221" width="69" height="70" frameX="-2" frameY="-4" frameWidth="74" frameHeight="76"/>
+	<SubTexture name="right press0002" x="392" y="192" width="74" height="76"/>
+	<SubTexture name="right press0003" x="392" y="192" width="74" height="76"/>
+	<SubTexture name="up confirm0000" x="238" y="0" width="118" height="116"/>
+	<SubTexture name="up confirm0001" x="356" y="0" width="118" height="116"/>
+	<SubTexture name="up confirm0002" x="474" y="116" width="107" height="103" frameX="-6" frameY="-5" frameWidth="118" frameHeight="116"/>
+	<SubTexture name="up confirm0003" x="474" y="116" width="107" height="103" frameX="-6" frameY="-5" frameWidth="118" frameHeight="116"/>
+	<SubTexture name="up press0000" x="304" y="194" width="72" height="70" frameX="-2" frameY="-2" frameWidth="76" frameHeight="75"/>
+	<SubTexture name="up press0001" x="304" y="194" width="72" height="70" frameX="-2" frameY="-2" frameWidth="76" frameHeight="75"/>
+	<SubTexture name="up press0002" x="925" y="154" width="76" height="75"/>
+	<SubTexture name="up press0003" x="925" y="154" width="76" height="75"/>
+</TextureAtlas>
